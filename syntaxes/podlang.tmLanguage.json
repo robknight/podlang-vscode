@@ -1,0 +1,105 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Podlang",
+  "scopeName": "source.podlang",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#use-statement" },
+    { "include": "#request" },
+    { "include": "#predicate-definition" },
+    { "include": "#literals" }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.podlang",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.podlang",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "use-statement": {
+      "patterns": [
+        {
+          "name": "meta.use.podlang",
+          "match": "\\b(use)\\s+(batch|intro)\\b",
+          "captures": {
+            "1": { "name": "keyword.control.import.podlang" },
+            "2": { "name": "keyword.control.import.podlang" }
+          }
+        },
+        {
+          "name": "keyword.control.import.podlang",
+          "match": "\\bfrom\\b"
+        }
+      ]
+    },
+    "request": {
+      "name": "keyword.other.request.podlang",
+      "match": "\\bREQUEST\\b"
+    },
+    "predicate-definition": {
+      "patterns": [
+        {
+          "name": "keyword.operator.conjunction.podlang",
+          "match": "\\b(AND|OR)\\b"
+        },
+        {
+          "name": "keyword.other.private.podlang",
+          "match": "\\bprivate:"
+        },
+        {
+          "name": "entity.name.function.predicate.podlang",
+          "match": "\\b([A-Z][A-Za-z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": { "name": "entity.name.function.predicate.podlang" }
+          }
+        }
+      ]
+    },
+    "literals": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.podlang",
+          "match": "0x[0-9A-Fa-f]{64}"
+        },
+        {
+          "name": "constant.numeric.integer.podlang",
+          "match": "-?\\b\\d+\\b"
+        },
+        {
+          "name": "constant.language.boolean.podlang",
+          "match": "\\b(true|false)\\b"
+        },
+        {
+          "name": "string.quoted.double.podlang",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.podlang",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "support.type.builtin.podlang",
+          "match": "\\b(Raw|PublicKey|SecretKey)\\b"
+        },
+        {
+          "name": "punctuation.definition.set.podlang",
+          "match": "#\\["
+        }
+      ]
+    },
+    "variables": {
+      "name": "variable.other.podlang",
+      "match": "\\b[a-z_][A-Za-z0-9_]*\\b"
+    }
+  }
+}

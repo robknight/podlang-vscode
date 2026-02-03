@@ -1,0 +1,38 @@
+{
+  "name": "podlang",
+  "displayName": "Podlang",
+  "description": "Syntax highlighting for Podlang",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "publisher": "RobKnight",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/robknight/podlang-vscode"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "podlang",
+        "aliases": [
+          "Podlang"
+        ],
+        "extensions": [
+          ".podlang"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "podlang",
+        "scopeName": "source.podlang",
+        "path": "./syntaxes/podlang.tmLanguage.json"
+      }
+    ]
+  }
+}
